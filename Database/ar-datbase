@@ -1,0 +1,367 @@
+-- phpMyAdmin SQL Dump
+-- version 4.9.0.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: sql100.byetcluster.com
+-- Generation Time: Dec 06, 2025 at 12:26 PM
+-- Server version: 10.6.22-MariaDB
+-- PHP Version: 7.2.22
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+SET AUTOCOMMIT = 0;
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `if0_40059943_database`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `cart`
+--
+
+CREATE TABLE `cart` (
+  `cart_id` int(11) NOT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `product_id` int(11) DEFAULT NULL,
+  `quantity` int(11) DEFAULT 1,
+  `added_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `categories`
+--
+
+CREATE TABLE `categories` (
+  `category_id` int(11) NOT NULL,
+  `category_name` varchar(100) NOT NULL,
+  `description` text DEFAULT NULL,
+  `discount` decimal(5,2) DEFAULT 0.00,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `categories`
+--
+
+INSERT INTO `categories` (`category_id`, `category_name`, `description`, `discount`, `created_at`) VALUES
+(1, 'updated', 'abc', '10.00', '2025-10-27 13:53:21'),
+(2, 'new', 'abc', '0.00', '2025-10-27 13:58:11'),
+(3, 'Electronics', 'You can take all elctronic items there ', '0.00', '2025-10-29 08:48:27'),
+(7, 'abchgdhghdh', 'hghhdhguhwqu', '0.00', '2025-11-16 08:19:14'),
+(5, 'Shoes', 'shoes ', '0.00', '2025-11-06 12:02:38'),
+(6, 'maan', 'abcdef', '0.00', '2025-11-10 10:47:11');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `orders`
+--
+
+CREATE TABLE `orders` (
+  `order_id` int(11) NOT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `total_amount` decimal(10,2) NOT NULL,
+  `status` enum('Pending','Processing','Shipped','Delivered','Cancelled') DEFAULT 'Pending',
+  `order_date` timestamp NOT NULL DEFAULT current_timestamp(),
+  `shipping_address` text DEFAULT NULL,
+  `phone` varchar(20) DEFAULT NULL,
+  `payment_method` varchar(50) DEFAULT NULL,
+  `payment_verified` tinyint(1) DEFAULT 0,
+  `transaction_id` varchar(100) DEFAULT NULL,
+  `shipping_charges` decimal(10,2) DEFAULT 0.00
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `orders`
+--
+
+INSERT INTO `orders` (`order_id`, `user_id`, `total_amount`, `status`, `order_date`, `shipping_address`, `phone`, `payment_method`, `payment_verified`, `transaction_id`, `shipping_charges`) VALUES
+(1, 3, '1600.00', 'Shipped', '2025-10-30 10:07:48', 'Dak khana khas chqak no 16 D.N.B yazman distick bhawalpur, Bahawalpur, punajb 5700', '03053666914', 'cod', 0, NULL, '0.00'),
+(2, 3, '1600.00', '', '2025-10-30 10:14:55', 'Dak khana khas chqak no 16 D.N.B yazman distick bhawalpur, Bahawalpur, punjab 5600', '03053666914', 'cod', 0, NULL, '0.00'),
+(3, 4, '1600.00', '', '2025-10-30 10:17:31', 'Dak khana khas chqak no 16 D.N.B yazman distick bhawalpur, Bahawalpur, punajb 5600', '03193656914', 'cod', 0, NULL, '0.00'),
+(4, 3, '1600.00', '', '2025-10-30 11:57:25', 'Dak khana khas chqak no 16 D.N.B yazman distick bhawalpur, Bahawalpur, punjab 5700', '03053666914', 'cod', 0, NULL, '0.00'),
+(5, 1, '4050.00', 'Delivered', '2025-10-30 13:01:01', 'Dak khana khas chqak no 16 D.N.B yazman distick bhawalpur, Bahawalpur, punjab 5700', '+923053666914', 'cod', 0, NULL, '0.00'),
+(6, 1, '180.00', 'Cancelled', '2025-10-30 13:05:26', 'Dak khana khas chqak no 16 D.N.B yazman distick bhawalpur, Bahawalpur, punjab 5700', '+923053666914', 'cod', 0, NULL, '0.00'),
+(7, 6, '180.00', '', '2025-11-04 01:27:59', 'agulshan rafiq colony burewala road arifwala, arifwala, punjab 57000', '03053666914', 'cod', 0, NULL, '0.00'),
+(8, 6, '1600.00', '', '2025-11-04 17:18:26', 'gulshan rafiq colony burewala road arifwala\r\nchungi amber sidhu babar chowk lahore, arifwala, Punjab  57450', '+923053666914', 'cod', 0, NULL, '0.00'),
+(9, 6, '1600.00', 'Cancelled', '2025-11-05 16:13:07', 'abc, arifwala, punjab 57000', '03053666914', 'cod', 0, NULL, '0.00'),
+(10, 6, '180.00', 'Shipped', '2025-11-06 10:18:52', 'abcdef, arifwala, punjab 57000', '03053666914', 'cod', 0, NULL, '0.00'),
+(11, 6, '180.00', '', '2025-11-06 15:14:41', 'abc, arifwala, punjab 57000', '03053666914', NULL, 0, NULL, '0.00'),
+(12, 6, '1600.00', '', '2025-11-06 15:15:13', 'abc, arifwala, punjab 57000', '+923053666914', NULL, 0, NULL, '0.00'),
+(13, 1, '1600.00', 'Shipped', '2025-11-10 11:01:35', 'abc, arifwala, punjab 57000', '+923053666914', NULL, 0, NULL, '0.00'),
+(14, 6, '292.04', '', '2025-11-11 10:57:39', 'abc, arifwala, punjab 57000', '+923053666914', NULL, 0, NULL, '0.00'),
+(15, 6, '1600.00', 'Delivered', '2025-11-16 08:17:55', 'abc, arifwala, punjab 57000', '+923053666914', NULL, 0, NULL, '0.00');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `order_items`
+--
+
+CREATE TABLE `order_items` (
+  `order_item_id` int(11) NOT NULL,
+  `order_id` int(11) DEFAULT NULL,
+  `product_id` int(11) DEFAULT NULL,
+  `quantity` int(11) NOT NULL,
+  `unit_price` decimal(10,2) NOT NULL
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `order_items`
+--
+
+INSERT INTO `order_items` (`order_item_id`, `order_id`, `product_id`, `quantity`, `unit_price`) VALUES
+(1, 2, 2, 1, '1600.00'),
+(2, 3, 2, 1, '1600.00'),
+(3, 4, 2, 1, '1600.00'),
+(4, 5, 4, 1, '4050.00'),
+(5, 6, 1, 1, '180.00'),
+(6, 7, 1, 1, '180.00'),
+(7, 8, 2, 1, '1600.00'),
+(8, 9, 2, 1, '1600.00'),
+(9, 10, 1, 1, '180.00'),
+(10, 11, 1, 1, '180.00'),
+(11, 12, 2, 1, '1600.00'),
+(12, 13, 2, 1, '1600.00'),
+(13, 14, 7, 1, '292.04'),
+(14, 15, 2, 1, '1600.00');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `payment_verifications`
+--
+
+CREATE TABLE `payment_verifications` (
+  `id` int(11) NOT NULL,
+  `order_id` int(11) NOT NULL,
+  `transaction_id` varchar(100) NOT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `status` enum('pending','verified','failed') DEFAULT 'pending',
+  `verification_time` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `products`
+--
+
+CREATE TABLE `products` (
+  `product_id` int(11) NOT NULL,
+  `product_name` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `price` decimal(10,2) NOT NULL,
+  `discount` decimal(5,2) DEFAULT 0.00,
+  `final_price` decimal(10,2) NOT NULL,
+  `stock` int(11) NOT NULL DEFAULT 0,
+  `image` varchar(255) NOT NULL,
+  `category_id` int(11) DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `is_featured` tinyint(1) DEFAULT 0
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `products`
+--
+
+INSERT INTO `products` (`product_id`, `product_name`, `description`, `price`, `discount`, `final_price`, `stock`, `image`, `category_id`, `created_at`, `is_featured`) VALUES
+(1, 'abc', 'abc', '200.00', '10.00', '180.00', 20, 'p22.jpg', 1, '2025-10-27 13:53:59', 1),
+(2, 'mibue', '', '2000.00', '20.00', '1600.00', 200, 'cat_mobiles.jpg', 1, '2025-10-27 13:57:51', 0),
+(3, 'ok', 'abcedf', '29.00', '0.00', '29.00', 37, 'p6.jpg', 2, '2025-10-28 10:37:14', 0),
+(9, 'hjkhjh', 'huhuihu', '56767.00', '0.00', '56767.00', 20, 'doc-2.jpg', 2, '2025-11-16 08:20:35', 0),
+(5, 'wrist watch', 'with many colors ', '8700.00', '10.00', '7830.00', 129, 'model.jpg', 2, '2025-10-31 12:29:43', 0),
+(6, '1', '1', '12.00', '0.00', '12.00', 8, 'name.jpg', 4, '2025-10-31 13:17:28', 0),
+(7, 'new', 'abc', '298.00', '2.00', '292.04', 230, 'Screenshot 2025-11-06 at 3.34.22 PM.png', 3, '2025-11-06 12:06:28', 1),
+(8, 'watches', 'abcehg', '2000.00', '2.00', '1960.00', 100, 'pic-1.png', 3, '2025-11-10 10:52:44', 0);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `reviews`
+--
+
+CREATE TABLE `reviews` (
+  `review_id` int(11) NOT NULL,
+  `product_id` int(11) DEFAULT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `rating` int(11) DEFAULT NULL
+) ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `shipping`
+--
+
+CREATE TABLE `shipping` (
+  `shipping_id` int(11) NOT NULL,
+  `order_id` int(11) DEFAULT NULL,
+  `tracking_number` varchar(50) DEFAULT NULL,
+  `status` enum('Processing','Shipped','Out for Delivery','Delivered') DEFAULT 'Processing',
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `user_id` int(11) NOT NULL,
+  `full_name` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `address` text DEFAULT NULL,
+  `phone` varchar(20) DEFAULT NULL,
+  `role` enum('user','admin') DEFAULT 'user',
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `user_role` varchar(20) DEFAULT 'customer'
+) ENGINE=MyISAM DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`user_id`, `full_name`, `email`, `password`, `address`, `phone`, `role`, `created_at`, `user_role`) VALUES
+(1, 'Admin User', 'admin@example.com', '12345', NULL, NULL, 'admin', '2025-10-27 11:15:17', 'customer'),
+(2, 'umair', 'umair@gmail.com', '12345', 'Dak khana khas chqak no 16 D.N.B yazman distick bhawalpur', '00000', 'user', '2025-10-27 11:34:45', 'customer'),
+(6, 'ali', 'ali@gmail.com', '$2y$10$cdBjOWjpmAXkfzTi9nleS.bnT9sYPg3ts.EzDCXVA5wujxVBZOXtO', NULL, NULL, 'user', '2025-11-04 01:26:08', 'customer'),
+(7, 'usama', 'usama@gmail.com', '$2y$10$ywuYUsQ6d8WHNUGT.iK/tekx8h7SEHyUeKmiM.ExuNVD95n82xSGu', NULL, NULL, 'user', '2025-11-06 12:28:07', 'customer');
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `cart`
+--
+ALTER TABLE `cart`
+  ADD PRIMARY KEY (`cart_id`),
+  ADD KEY `user_id` (`user_id`),
+  ADD KEY `product_id` (`product_id`);
+
+--
+-- Indexes for table `categories`
+--
+ALTER TABLE `categories`
+  ADD PRIMARY KEY (`category_id`),
+  ADD UNIQUE KEY `category_name` (`category_name`);
+
+--
+-- Indexes for table `orders`
+--
+ALTER TABLE `orders`
+  ADD PRIMARY KEY (`order_id`),
+  ADD KEY `user_id` (`user_id`);
+
+--
+-- Indexes for table `order_items`
+--
+ALTER TABLE `order_items`
+  ADD PRIMARY KEY (`order_item_id`),
+  ADD KEY `order_id` (`order_id`),
+  ADD KEY `product_id` (`product_id`);
+
+--
+-- Indexes for table `payment_verifications`
+--
+ALTER TABLE `payment_verifications`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `transaction_id` (`transaction_id`);
+
+--
+-- Indexes for table `products`
+--
+ALTER TABLE `products`
+  ADD PRIMARY KEY (`product_id`),
+  ADD KEY `category_id` (`category_id`);
+
+--
+-- Indexes for table `shipping`
+--
+ALTER TABLE `shipping`
+  ADD PRIMARY KEY (`shipping_id`),
+  ADD KEY `order_id` (`order_id`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`user_id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `cart`
+--
+ALTER TABLE `cart`
+  MODIFY `cart_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `categories`
+--
+ALTER TABLE `categories`
+  MODIFY `category_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT for table `orders`
+--
+ALTER TABLE `orders`
+  MODIFY `order_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+
+--
+-- AUTO_INCREMENT for table `order_items`
+--
+ALTER TABLE `order_items`
+  MODIFY `order_item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+
+--
+-- AUTO_INCREMENT for table `payment_verifications`
+--
+ALTER TABLE `payment_verifications`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `products`
+--
+ALTER TABLE `products`
+  MODIFY `product_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- AUTO_INCREMENT for table `reviews`
+--
+ALTER TABLE `reviews`
+  MODIFY `review_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `shipping`
+--
+ALTER TABLE `shipping`
+  MODIFY `shipping_id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
